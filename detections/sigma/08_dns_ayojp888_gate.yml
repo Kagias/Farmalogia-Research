@@ -1,0 +1,23 @@
+title: Ayojp888 Live Gate DNS Query
+id: 24e9560e-9cf4-419f-8899-b57c40c0f789
+status: experimental
+description: Detects DNS queries for the live ha0/n4 gate families (ayojp888.com, ayukjp88.org) contacted after the Telegram dead-drop stage.
+author: incident-response
+date: 2026-11-26
+references:
+  - ../../README.md#detection-usage
+tags:
+  - attack.t1071.001
+  - attack.t1102
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_apex:
+    QueryName|endswith: 'ayojp888.com'
+  selection_apex2:
+    QueryName|endswith: 'ayukjp88.org'
+  condition: selection_apex or selection_apex2
+falsepositives:
+  - Unlikely; domain is a campaign-specific C2 apex
+level: high

@@ -1,0 +1,56 @@
+type,value,context,confidence
+domain,farmalogia.net,ClickFix payload download and launch telemetry host,high
+url,https://farmalogia.net/p?t=<redacted>,payload download endpoint; per-campaign token redacted,high
+url,https://farmalogia.net/x/<redacted>,secondary beacon observed by the downloader,medium
+url,https://farmalogia.net/tdbgt5nwhl/api?event=launch_ok&t=<redacted>,launch-success telemetry; token redacted,high
+domain,ha0.ayojp888.com,live WinHTTP gate host for this build,high
+domain,zc.ayojp888.com,last-stage exfiltration host,high
+domain,n4.ayukjp88.org,rotating gate host observed 2026-11-26,high
+domain,tao.ayukjp88.org,rotating gate host observed by passive URLscan,high
+domain,g4.ayukjp88.org,rotating gate host observed by passive URLscan,high
+domain,ex.ayukjp88.org,rotating infrastructure host (HTTP 521),medium
+domain,ayojp888.com,C2 apex,high
+domain,ayukjp88.org,rotating C2 apex,high
+domain,y0.ayo887.net,historical gate host,high
+domain,ayo887.net,historical C2 apex,medium
+url,https://ha0.ayojp888.com/z1/gate,live gate path,high
+url,https://ha0.ayojp888.com/q47/gate,live gate path,high
+url,https://ha0.ayojp888.com/gcx/gate,live gate path,high
+url,https://zc.ayojp888.com/et/gate,last-stage exfiltration path,high
+url,https://zc.ayojp888.com/w2/gate,alternate last-stage path,high
+url,https://n4.ayukjp88.org/v8/gate,rotating gate/tasking path,high
+url,https://n4.ayukjp88.org/pw/gate,application-layer encrypted transport path,high
+url,https://tao.ayukjp88.org/a9/gate,passive URLscan 2026-11-26; HTTP 521,high
+url,https://tao.ayukjp88.org/wz/gate,passive URLscan 2026-11-26; HTTP 521,high
+url,https://g4.ayukjp88.org/vs/gate,passive URLscan 2026-11-26; HTTP 521,high
+ip,104.21.48.222,"Cloudflare edge for n4/tao/g4/ex.ayukjp88.org; fronting, not origin",medium
+ip,172.67.186.85,"Cloudflare edge for ha0.ayojp888.com; fronting, not origin",medium
+ip,104.21.68.42,"Cloudflare A for ha0.ayojp888.com; fronting, not origin",low
+ip,172.67.188.58,"Cloudflare edge for n4.ayukjp88.org; fronting, not origin",medium
+tls,*.ayukjp88.org,"wildcard Let's Encrypt/Cloudflare certificates; first 2026-05-27, current 2026-09-22",high
+sha256,4cb2632e3f5254510ac68a7340e37c6c6df52a226c5c3c029beed361050768e1,stage2_farmalogia.exe (Go loader),high
+sha256,b9241cbd7ab9555a7d83016e4a39bb6c3574556314c4fe8b06d42c6f9285ec6f,stage2_farmalogia.zip (analyst password: infected),high
+sha256,514e504784a638637d49b4bc0b4a97110e5788c243874356c872377f34a245c9,stage3 memory image (mapped at 0x141a50000),high
+sha256,2f9c1917990d4d1c331919085b865643edf4dc984fb8c80c836024b045b09d6e,stage3 reconstructed PE (analysis artifact),high
+build_id,781382a00d88071e88e186ca4c02ce39,build_id sent in gate requests; stable for this build,high
+string,"g0k1 [0-9a-f]{32,40}",rotating Telegram dead-drop selector pattern,high
+string,Protocol v3,stealer protocol banner,high
+string,BOCHS bios,anti-VM check that triggered C2 block,high
+string,[files_upload],browser-file upload log marker,medium
+string,mshNoe,stealer cleanup directory under %LOCALAPPDATA%,medium
+string,zip_threshold,C2 tasking key; zips files before upload,high
+string,grabber_size_max,C2 tasking key; 65536,medium
+string,mode=lg,multi-chunk log upload mode,high
+filename,information.txt,uploaded system-profile text file,high
+filename,screenshot.jpg,uploaded desktop screenshot,high
+filename,wmi_check.txt,uploaded WMI/anti-VM check,medium
+filename,Microsoft Edge_key.txt,uploaded v10 browser-key file,high
+filename,Microsoft Edge_v20.txt,uploaded v20 browser-key file,high
+filename,Microsoft Edge_Default_login_data_for_account.db.zip,uploaded Edge DB archive,high
+filename,Microsoft Edge_Default_passwords.db.zip,uploaded Edge DB archive,high
+filename,Microsoft Edge_Default_webdata.db.zip,uploaded Edge DB archive,high
+filename,Microsoft Edge_Default_history.db.zip,uploaded Edge DB archive,high
+filename,Microsoft Edge_Default_cookies.db.zip,uploaded Edge DB archive,high
+user_agent,Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0,WinHTTP user agent,medium
+flow,file_data = seed[16] || ciphertext,plaintext token/build_id/base64(filename)/file; custom chained-XOR; no secret file key,high
+flow,stage2 archive/zip+hex is a decoy self-test,stage2 only maps/calls stage3; stage3 implements ZIP/hex/cipher/HTTP,high

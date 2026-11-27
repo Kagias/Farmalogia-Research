@@ -1,0 +1,24 @@
+title: Farmalogia ClickFix PowerShell Download
+id: 7f6b2d7a-3d9e-4e4a-9f0d-2f1a6c8b4e21
+status: experimental
+description: Detects PowerShell downloading or executing a ClickFix payload from the Farmalogia downloader host.
+author: incident-response
+date: 2026-11-26
+references:
+  - ../../README.md#detection-usage
+tags:
+  - attack.t1059.001
+  - attack.t1105
+  - attack.t1204.004
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith: '\powershell.exe'
+  selection_host:
+    CommandLine|contains: 'farmalogia.net'
+  condition: selection_img and selection_host
+falsepositives:
+  - Threat-intelligence research or incident-response replay of the public URL
+level: high

@@ -1,0 +1,26 @@
+title: Ayojp888 Gate HTTP POST
+id: 881892d0-84ad-48c7-a4d4-1733dfb160fa
+status: experimental
+description: Detects HTTP POSTs to the live ayojp888.com / ayukjp88.org /<label>/gate endpoint used by the wallet stealer.
+author: incident-response
+date: 2026-11-26
+references:
+  - ../../README.md#detection-usage
+tags:
+  - attack.t1071.001
+  - attack.t1041
+logsource:
+  category: proxy
+detection:
+  selection_host:
+    cs-host|endswith: 'ayojp888.com'
+  selection_host2:
+    cs-host|endswith: 'ayukjp88.org'
+  selection_method:
+    cs-method: 'POST'
+  selection_uri:
+    c-uri|re: '^/[a-z0-9]{2,3}/gate$'
+  condition: (selection_host or selection_host2) and selection_method and selection_uri
+falsepositives:
+  - Threat-intelligence scanning or incident-response replay of the public URL
+level: high

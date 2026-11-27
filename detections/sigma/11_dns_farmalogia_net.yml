@@ -1,0 +1,21 @@
+title: Farmalogia ClickFix Download Host DNS
+id: 1c9a4e2b-8f3d-4b7c-a6e1-5d2f9b0c3a77
+status: experimental
+description: Detects DNS queries for the Farmalogia ClickFix payload and launch-telemetry host.
+author: incident-response
+date: 2026-11-26
+references:
+  - ../../README.md#detection-usage
+tags:
+  - attack.t1071.001
+  - attack.t1105
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection_host:
+    QueryName|endswith: 'farmalogia.net'
+  condition: selection_host
+falsepositives:
+  - Threat-intelligence research or incident-response replay of the public URL
+level: high

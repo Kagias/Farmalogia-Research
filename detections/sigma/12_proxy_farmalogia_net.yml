@@ -1,0 +1,25 @@
+title: Farmalogia ClickFix HTTP Download or Telemetry
+id: 5e8d1f3a-2b6c-4d90-8a71-9c0e4f6b2d18
+status: experimental
+description: Detects HTTP requests to the Farmalogia ClickFix payload download or launch-telemetry endpoints.
+author: incident-response
+date: 2026-11-26
+references:
+  - ../../README.md#detection-usage
+tags:
+  - attack.t1071.001
+  - attack.t1105
+logsource:
+  category: proxy
+detection:
+  selection_host:
+    cs-host|endswith: 'farmalogia.net'
+  selection_uri:
+    c-uri|contains:
+      - '/p?t='
+      - '/tdbgt5nwhl/api'
+      - '/x/'
+  condition: selection_host and selection_uri
+falsepositives:
+  - Threat-intelligence research or incident-response replay of the public URL
+level: high
